@@ -40,32 +40,14 @@ export function winCondition(board: GameBoardCell[][]) {
   }
   return true;
 }
-// export function reavealAllAfterClick(x: number, y: number, board: GameBoardCell[][]) {
 
-// }
-
-// export function checkAroundCell(x: number, y: number, board: GameBoardCell[][]) {
-//   for (let i = x - 1; i <= x + 1; i++) {
-//     for (let j = y - 1; j <= y + 1; j++) {
-//       if (i >= 0 && i < board.length && j >= 0 && j < board[i].length) {
-//         if (!board[i][j].isRevealed && !board[i][j].isMine) {
-//           return true;
-//         }
-//       }
-//     }
-//   }
-//   return false;
-// }
-
-// export const checkNeighboursAndReveal = (startingX: number, startingY: number, board: GameBoardCell[][]) => {
-//   for (let i = startingX - 1; i <= startingX + 1; i++) {
-//     for (let j = startingY - 1; j <= startingY + 1; j++) {
-//       if (i >= 0 && i < board.length && j >= 0 && j < board[i].length) {
-//         if (!board[i][j].isMine) {
-//           board[i][j].isRevealed = true;
-//         }
-//       }
-//     }
-//   }
-//   return board;
-// };
+export function revealCell(tempBoard: GameBoardCell[][], rowIndex: number, colIndex: number) {
+  if (rowIndex < 0 || rowIndex >= tempBoard.length || colIndex < 0 || colIndex >= tempBoard[rowIndex].length) return;
+  if (tempBoard[rowIndex][colIndex].isMine) return;
+  if (tempBoard[rowIndex][colIndex].isRevealed) return;
+  tempBoard[rowIndex][colIndex].isRevealed = true;
+  revealCell(tempBoard, rowIndex + 1, colIndex);
+  revealCell(tempBoard, rowIndex - 1, colIndex);
+  revealCell(tempBoard, rowIndex, colIndex + 1);
+  revealCell(tempBoard, rowIndex, colIndex - 1);
+}
